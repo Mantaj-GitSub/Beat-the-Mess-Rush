@@ -1,0 +1,35 @@
+/* Phone frame. transform on .screen makes it the containing block for the
+   fixed nav, toasts and modals, so they stay inside the phone. */
+html,body{height:100%}
+.stage{min-height:100%;display:flex;align-items:center;justify-content:center;gap:48px;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:radial-gradient(circle at 20% 10%,var(--surface2),var(--bg) 60%)}
+.hint-side{max-width:240px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;color:var(--ink2)}
+.hint-side b{font:700 1.3rem var(--font-d);color:var(--head)}
+.frame{position:relative;width:390px;height:min(820px,calc(100vh - 48px));min-height:600px;border-radius:52px;padding:11px;background:#1a0b20;box-shadow:0 40px 80px rgba(53,17,63,.35),inset 0 0 0 2px #4a2a57;flex:none}
+.notch{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#1a0b20;z-index:100}
+.screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--bg);transform:translateZ(0)}
+#app{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-top:34px;scrollbar-width:none;overscroll-behavior:contain}
+#app::-webkit-scrollbar{display:none}
+.lnav{top:-34px;padding-top:34px}
+.main{margin-left:0!important;padding-block:14px 100px!important}
+.demo-bar{margin-left:0!important;padding-top:4px}
+.bnav{display:flex!important;position:absolute}
+.side{display:none!important}
+.lnav nav{display:none!important}.menu-btn{display:inline-grid!important}
+.hero{grid-template-columns:1fr!important;padding-block:24px 36px!important}
+.steps,.feat{grid-template-columns:1fr!important}
+.stats.four{grid-template-columns:repeat(2,1fr)!important}
+.items{grid-template-columns:1fr!important}
+#toasts{position:absolute;bottom:84px!important}
+.scrim{position:absolute;align-items:flex-end!important}
+.sheet{border-radius:24px 24px 0 0!important;max-height:86%!important}
+.authpage{padding-block:12px}
+h1{font-size:clamp(1.7rem,8vw,2.2rem)}
+@media (max-width:900px){.hint-side{display:none}}
+@media (max-width:520px){
+  .stage{padding:0;display:block;background:var(--bg)}
+  .frame{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:transparent;min-height:0}
+  .notch{display:none}
+  .screen{border-radius:0}
+  #app{padding-top:env(safe-area-inset-top,0px)}
+  .lnav{top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+}
